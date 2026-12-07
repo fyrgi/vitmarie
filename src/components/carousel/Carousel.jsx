@@ -99,6 +99,7 @@ export default function Carousel({ slides, autoPlayInterval = 0 }) {
             {slides.map((_, index) => (
               <button
                 type="button"
+                tabIndex={-1}
                 key={index}
                 className={`${styles.dot} ${activeIndex === index ? styles.active : ''}`}
                 onClick={() => scrollToSlide(index)}
