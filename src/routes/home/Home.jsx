@@ -42,7 +42,7 @@ export default function Home() {
   ];
   return (
     <main>
-      <Carousel slides={heroSlides} autoPlayInterval={7000} />
+      <Carousel slides={heroSlides} autoPlayInterval={5000} />
     </main>
   );
 }
