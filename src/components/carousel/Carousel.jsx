@@ -71,6 +71,7 @@ export default function Carousel({ slides = [], autoPlayInterval = 0 }) {
               <button
                 type="button"
                 key={index}
+                tabIndex={-1}
                 className={`${styles.dot} ${activeIndex === index ? styles.active : ''}`}
                 onClick={() => scrollToSlide(index)}
                 aria-label={`Go to slide ${index + 1}`}
