@@ -1,82 +1,53 @@
-import { useRef, useState, useEffect, useCallback } from 'react';
 import styles from './Carousel.module.css';
+import useCarousel from './useCarousel';
 
-export default function Carousel({ slides, autoPlayInterval = 0 }) {
-  const sliderRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+export default function Carousel({ slides = [], autoPlayInterval = 0 }) {
+  const {
+    activeIndex,
+    count,
+    extendedSlides,
+    handleNext,
+    handlePause,
+    handlePlay,
+    handlePrev,
+    handleScroll,
+    hasLoop,
+    scrollToSlide,
+    sliderRef,
+  } = useCarousel(slides, autoPlayInterval);
 
-  const handleScroll = () => {
-    if (!sliderRef.current) return;
-    const { scrollLeft, clientWidth } = sliderRef.current;
-    const index = Math.round(scrollLeft / clientWidth);
-    setActiveIndex(index);
-  };
-
-  const scrollToSlide = useCallback((index) => {
-    if (!sliderRef.current) return;
-    const { clientWidth } = sliderRef.current;
-    sliderRef.current.scrollTo({
-      left: index * clientWidth,
-      behavior: 'smooth',
-    });
-  }, []);
-
-  const handlePrev = () => {
-    const prevIndex = activeIndex === 0 ? slides.length - 1 : activeIndex - 1;
-    scrollToSlide(prevIndex);
-  };
-
-  const handleNext = useCallback(() => {
-    const nextIndex = activeIndex === slides.length - 1 ? 0 : activeIndex + 1;
-    scrollToSlide(nextIndex);
-  }, [activeIndex, slides.length, scrollToSlide]);
-
-  // Auto-scroll effect
-  useEffect(() => {
-    // Do not auto-scroll if disabled, paused, or only 1 slide exists
-    if (!autoPlayInterval || autoPlayInterval <= 0 || isPaused || slides.length <= 1) {
-      return;
-    }
-
-    const timer = setInterval(() => {
-      handleNext();
-    }, autoPlayInterval);
-
-    return () => clearInterval(timer);
-  }, [autoPlayInterval, isPaused, slides.length, handleNext]);
-
-  if (!slides || slides.length === 0) return null;
+  if (count === 0) return null;
 
   return (
     <div
       className={styles.wrapper}
       role="region"
       aria-label="Hero Carousel"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={() => setIsPaused(false)}
+      onMouseEnter={handlePause}
+      onMouseLeave={handlePlay}
+      onFocus={handlePause}
+      onBlur={handlePlay}
     >
       {/* Scrollable Track */}
-      <div
-        className={styles.track}
-        ref={sliderRef}
-        onScroll={handleScroll}
-      >
-        {slides.map((slide, index) => (
-          <div
-            key={slide.key || index}
-            className={styles.slide}
-            aria-hidden={activeIndex !== index}
-          >
-            {slide}
-          </div>
-        ))}
+      <div className={styles.track} ref={sliderRef} onScroll={handleScroll}>
+        {extendedSlides.map((slide, domIndex) => {
+          const isClone = hasLoop && (domIndex === 0 || domIndex === count + 1);
+          const realIndex = hasLoop ? (domIndex - 1 + count) % count : domIndex;
+
+          return (
+            <div
+              key={isClone ? `clone-${domIndex}` : slide.key || domIndex}
+              className={styles.slide}
+              aria-hidden={isClone || activeIndex !== realIndex}
+            >
+              {slide}
+            </div>
+          );
+        })}
       </div>
 
       {/* Navigation Arrows & Dots */}
-      {slides.length > 1 && (
+      {hasLoop && (
         <>
           <button
             type="button"
@@ -84,7 +55,7 @@ export default function Carousel({ slides, autoPlayInterval = 0 }) {
             onClick={handlePrev}
             aria-label="Previous slide"
           >
-            &#10094;
+            ❮
           </button>
           <button
             type="button"
@@ -92,14 +63,13 @@ export default function Carousel({ slides, autoPlayInterval = 0 }) {
             onClick={handleNext}
             aria-label="Next slide"
           >
-            &#10095;
+            ❯
           </button>
 
           <div className={styles.dots}>
             {slides.map((_, index) => (
               <button
                 type="button"
-                tabIndex={-1}
                 key={index}
                 className={`${styles.dot} ${activeIndex === index ? styles.active : ''}`}
                 onClick={() => scrollToSlide(index)}
