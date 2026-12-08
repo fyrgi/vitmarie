@@ -1,5 +1,6 @@
 .faq {
-    padding: 1rem;
+    padding-block: 4rem;
+    padding-inline: 1rem;
     background: #dddddd;
 }
 
