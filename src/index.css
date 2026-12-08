@@ -71,6 +71,10 @@ textarea {
     color: inherit;
 }
 
+:where(p){
+    max-width: 80ch;
+}
+
 
 
 :where(table) {
