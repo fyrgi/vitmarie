@@ -1,9 +1,9 @@
-import styles from "./AboutUs.module.css";
+import "./AboutUs.css";
 
 export default function AboutUs() {
   return (
-    <section className={styles.aboutUs}>
-      <div className={styles.content}>
+    <section className="about-us">
+      <div className="about-us__content">
         <h2>About us</h2>
         <p>
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque

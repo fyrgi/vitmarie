@@ -1,14 +1,14 @@
-import styles from "./Hero.module.css";
+import "./Hero.css";
 import heroImage from "../../../assets/about-us/hero-1.webp";
 
 export default function Hero() {
   return (
-    <section className={styles.hero}>
-      <div className={styles.content}>
-        <img src={heroImage} alt="" />
-        <div>
+    <section className="hero">
+      <div className="hero__content">
+        <img className="hero__image" src={heroImage} alt="" />
+        <div className="hero__text">
           <h1>Hero lorem ipsum</h1>
-          <p className={styles.description}>
+          <p className="hero__description">
             Lorem ipsum, dolor sit amet consectetur adipisicing elit.
             Dignissimos tempora unde porro.
           </p>

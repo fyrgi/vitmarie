@@ -1,26 +1,26 @@
-import styles from "./Contact.module.css";
+import "./Contact.css";
 
 export default function Contact() {
   return (
-    <section className={styles.contact} id="contact">
-      <div className={styles.content}>
+    <section className="contact" id="contact">
+      <div className="contact__content">
       <h2>Contact us</h2>
-        <form>
-          <label>
+        <form className="contact__form">
+          <label className="contact__label">
             Email
             <input type="email" name="email" id="email" />
           </label>
-          <label>
+          <label className="contact__label">
             Name
             <input type="text" name="name" id="name" />
           </label>
-          <label>
+          <label className="contact__label">
             Message
             <textarea name="message" id="message"></textarea>
           </label>
           <input type="submit" value="Send" />
         </form>
-        <div className={styles.info}>
+        <div className="contact__info">
           <h3>Information</h3>
           <ul>
             <li>Address: Loremipsumstreet 4</li>

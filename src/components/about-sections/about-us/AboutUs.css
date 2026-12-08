@@ -1,8 +1,8 @@
-.aboutUs {
+.about-us {
     padding: 1rem;
 }
 
-.content {
+.about-us__content {
     width: 100%;
     max-width: 1200px;
     margin-inline: auto;

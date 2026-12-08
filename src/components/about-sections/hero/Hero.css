@@ -7,7 +7,7 @@
     background: #dddddd;
 }
 
-.content {
+.hero__content {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -19,7 +19,7 @@
     margin-inline: auto;
 }
 
-.content > img {
+.hero__image {
     flex-grow: 0;
     flex-shrink: 0;
     flex-basis: 40%;
@@ -28,7 +28,7 @@
     object-fit: cover;
 }
 
-.content > div {
+.hero__text {
     flex-grow: 1;
     flex-shrink: 1;
     flex-basis: 0;
@@ -40,18 +40,18 @@
         min-height: 300px;
     }
 
-    .content {
+    .hero__content {
         flex-direction: column;
     }
 
-    .content > img {
+    .hero__image {
         flex-grow: 0;
         flex-shrink: 0;
         flex-basis: auto;
         width: 100%;
     }
 
-    .content > div {
+    .hero__text {
         flex-grow: 0;
         flex-shrink: 0;
         flex-basis: auto;
