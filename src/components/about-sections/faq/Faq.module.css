@@ -1,9 +1,69 @@
 .faq {
     padding: 1rem;
+    background: #dddddd;
+
 }
 
 .content {
     width: 100%;
     max-width: 1200px;
     margin-inline: auto;
+}
+
+.grid{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.card{
+    background-color: #ffffff;
+    flex-basis: 30%;
+    flex-grow: 1;
+    min-width: 300px;
+}
+
+.question{
+    background-color: #bbbbbb;
+    padding-inline: 0.75rem;
+    padding-block: 0.5rem;
+}
+
+.info{
+    padding-inline: 0.75rem;
+    padding-block: 0.5rem;
+}
+
+.form{
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.form label{
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.form input,
+.form textarea{
+    width: 100%;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid #bbbbbb;
+    border-radius: 0.25rem;
+}
+
+.form textarea{
+    min-height: 5rem;
+}
+
+.form input[type="submit"]{
+    align-self: flex-start;
+    padding: 0.5rem 1.25rem;
+    border: none;
+    border-radius: 0.25rem;
+    background-color: #2f4a3a;
+    color: #fefefe;
 }
