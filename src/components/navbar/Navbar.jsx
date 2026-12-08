@@ -2,7 +2,7 @@ import { useState } from "react";
 import styles from "./styles.module.css";
 import Logo from "../../assets/logo/vitmarie-logo.webp";
 import { Link, NavLink } from "react-router";
-import useMenuToggle from "../../hooks/useMenuToggle";
+import useMenuToggle from "./useMenuToggle";
 
 export default function Navbar() {
   const [isSignedIn, setIsSignedIn] = useState(false);
