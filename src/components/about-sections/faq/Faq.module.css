@@ -1,0 +1,9 @@
+.faq {
+    padding: 1rem;
+}
+
+.content {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+}
