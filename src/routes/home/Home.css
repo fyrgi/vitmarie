@@ -1,19 +1,19 @@
-.page {
+.home {
   min-height: 100vh;
 }
 
-.products {
+.home__products {
   width: calc(100% - 2rem);
   max-width: 1200px;
   margin: 3rem auto;
 }
 
-.products h2 {
+.home__products h2 {
   margin-bottom: 1.5rem;
   font-size: clamp(1.5rem, 3vw, 2rem);
 }
 
-.grid {
+.home__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 1.25rem;

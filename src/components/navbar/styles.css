@@ -11,19 +11,19 @@
     color: #fefefe;
 }
 
-.logoLink {
+.navbar__logo-link {
     grid-area: logo;
     justify-self: start;
 }
 
-.logo {
+.navbar__logo {
     height: 4rem;
     object-fit: contain;
     object-position: center;
     cursor: pointer;
 }
 
-.links {
+.navbar__links {
     grid-area: links;
     display: flex;
     align-items: center;
@@ -31,11 +31,11 @@
     gap: 2rem;
 }
 
-.links :global(.active) {
+.navbar__links .active {
     color: red;
 }
 
-.actions {
+.navbar__actions {
     grid-area: actions;
     justify-self: end;
     display: flex;
@@ -43,12 +43,12 @@
     gap: 1rem;
 }
 
-.signin,
-.myPage {
+.navbar__signin,
+.navbar__my-page {
     white-space: nowrap;
 }
 
-.menuButton {
+.navbar__menu-button {
     display: none;
     flex-direction: column;
     justify-content: center;
@@ -62,7 +62,7 @@
     color: inherit;
 }
 
-.menuBar {
+.navbar__menu-bar {
     display: block;
     width: 100%;
     height: 2px;
@@ -71,15 +71,15 @@
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.menuButtonOpen .menuBar:nth-child(1) {
+.navbar__menu-button--open .navbar__menu-bar:nth-child(1) {
     transform: translateY(calc(0.3rem + 2px)) rotate(45deg);
 }
 
-.menuButtonOpen .menuBar:nth-child(2) {
+.navbar__menu-button--open .navbar__menu-bar:nth-child(2) {
     opacity: 0;
 }
 
-.menuButtonOpen .menuBar:nth-child(3) {
+.navbar__menu-button--open .navbar__menu-bar:nth-child(3) {
     transform: translateY(calc(-0.3rem - 2px)) rotate(-45deg);
 }
 
@@ -91,19 +91,19 @@
         row-gap: 0.5rem;
     }
 
-    .logoLink {
+    .navbar__logo-link {
         order: 1;
     }
 
-    .actions {
+    .navbar__actions {
         order: 2;
     }
 
-    .logo {
+    .navbar__logo {
         height: 3rem;
     }
 
-    .links {
+    .navbar__links {
         order: 3;
         flex-basis: 100%;
         display: none;
@@ -114,15 +114,15 @@
         border-top: 1px solid rgba(254, 254, 254, 0.2);
     }
 
-    .linksOpen {
+    .navbar__links--open {
         display: flex;
     }
 
-    .links a {
+    .navbar__links a {
         padding-block: 0.75rem;
     }
 
-    .menuButton {
+    .navbar__menu-button {
         display: flex;
     }
 }
