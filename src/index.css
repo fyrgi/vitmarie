@@ -7,24 +7,19 @@
     box-sizing: border-box;
 }
 
-:where(body){
+:where(body) {
     margin: 0;
     line-height: 1.6;
 }
-
 
 :where(h1, h2, h3, h4, p, figure, blockquote, dl, dd) {
     margin: 0;
 }
 
-
-
 :where(ul, ol) {
     margin: 0;
     padding-inline-start: 1.5em;
 }
-
-
 
 img,
 picture,
@@ -35,23 +30,19 @@ svg {
     max-width: 100%;
 }
 
-
-
 img,
 video {
     height: auto;
 }
 
-
-
 button,
 input,
 select,
-textarea {
+textarea,
+label {
     font: inherit;
+    line-height: 1;
 }
-
-
 
 button,
 [type="button"],
@@ -60,30 +51,22 @@ button,
     cursor: pointer;
 }
 
-
-
 textarea {
     resize: vertical;
 }
-
-
 
 :where(a) {
     color: inherit;
 }
 
-:where(p){
+:where(p) {
     max-width: 80ch;
 }
-
-
 
 :where(table) {
     border-collapse: collapse;
     border-spacing: 0;
 }
-
-
 
 @media (prefers-reduced-motion: reduce) {
     *,
