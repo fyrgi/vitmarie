@@ -25,7 +25,7 @@
     gap: 2rem;
 }
 
-.links .active{
+.links :global(.active) {
     color: red;
 }
 
