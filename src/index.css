@@ -7,8 +7,9 @@
     box-sizing: border-box;
 }
 
-body{
+:where(body){
     margin: 0;
+    line-height: 1.6;
 }
 
 
