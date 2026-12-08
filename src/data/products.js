@@ -38,9 +38,9 @@ export const product = [
         description: 'A blue sleeveless dress featuring a tiered skirt.',
         category: 'dresses',
         price: 449,
-        discountPercentage: 0,
+        discountPercentage: 5,
         stock: 3,
-        tags: ['blue', 'sleeveless', 'tiered', 'summer', 'casual'],
+        tags: ['blue', 'sleeveless', 'tiered', 'summer', 'casual', 'featured'],
         era: 'Contemporary (mockup)',
         condition: {
           grade: 'A',
@@ -161,9 +161,9 @@ export const product = [
         description: 'A yellow sleeveless dress featuring an all-over pattern.',
         category: 'dresses',
         price: 429,
-        discountPercentage: 0,
+        discountPercentage: 15,
         stock: 2,
-        tags: ['yellow', 'patterned', 'sleeveless', 'summer', 'colourful'],
+        tags: ['yellow', 'patterned', 'sleeveless', 'summer', 'colourful', 'featured'],
         era: 'Contemporary (mockup)',
         condition: {
           grade: 'A',
@@ -661,7 +661,7 @@ export const product = [
         price: 779,
         discountPercentage: 0,
         stock: 1,
-        tags: ['brown', 'blazer', 'tailored', 'classic', 'autumn'],
+        tags: ['brown', 'blazer', 'tailored', 'classic', 'autumn', 'featured'],
         era: 'Contemporary (mockup)',
         condition: {
           grade: 'B',
@@ -827,7 +827,7 @@ export const product = [
         price: 399,
         discountPercentage: 0,
         stock: 3,
-        tags: ['pale-pink', 'long-skirt', 'flowing', 'casual', 'feminine'],
+        tags: ['pale-pink', 'long-skirt', 'flowing', 'casual', 'feminine', 'featured'],
         era: 'Contemporary (mockup)',
         condition: {
           grade: 'A',
