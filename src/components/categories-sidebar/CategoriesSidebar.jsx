@@ -1,20 +1,20 @@
 
 import styles from "./CategoriesSidebar.module.css";
 
-const CATEGORIES = [
-  { id: "all", label: "All Products" },
-  { id: "dresses", label: "Dresses" },
-  { id: "tops", label: "Tops" },
-  { id: "trousers", label: "Trousers" },
-  { id: "jackets", label: "Jackets" },
-  { id: "skirts", label: "Skirts" },
-];
-
 export default function CategoriesSidebar({
+  categories = [],
   selectedCategory = "all",
   onCategoryChange,
-  categoryCounts,
+  categoryCounts = {},
 }) {
+  const categoryOptions = [
+    { id: "all", label: "All Products" },
+    ...categories.map((category) => ({
+      id: category,
+      label: category.charAt(0).toUpperCase() + category.slice(1),
+    })),
+  ];
+
   return (
     <aside
       className={styles.sidebar}
@@ -24,7 +24,7 @@ export default function CategoriesSidebar({
 
       <nav aria-label="Filter products by category">
         <ul className={styles.list}>
-          {CATEGORIES.map((category) => (
+          {categoryOptions.map((category) => (
             <li key={category.id}>
               <button
                 type="button"
@@ -34,11 +34,12 @@ export default function CategoriesSidebar({
                     : ""
                 }`}
                 aria-pressed={selectedCategory === category.id}
+                aria-current={selectedCategory === category.id ? "true" : undefined}
                 onClick={() => onCategoryChange?.(category.id)}
               >
                 <span>{category.label}</span>
 
-                {categoryCounts?.[category.id] !== undefined && (
+                {categoryCounts[category.id] !== undefined && (
                   <span className={styles.count}>
                     {categoryCounts[category.id]}
                   </span>
