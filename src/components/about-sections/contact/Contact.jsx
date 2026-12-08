@@ -2,7 +2,7 @@ import styles from "./Contact.module.css";
 
 export default function Contact() {
   return (
-    <section className={styles.contact}>
+    <section className={styles.contact} id="contact">
       <div className={styles.content}>
       <h2>Contact us</h2>
         <form>
