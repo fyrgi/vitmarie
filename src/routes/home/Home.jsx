@@ -1,7 +1,14 @@
 import Carousel from "../../components/carousel/Carousel";
-import "./Home.module.css";
+import ProductCard from "../../components/product/ProductCard";
+import { product as productGroups } from "../../data/products";
+import styles from "./Home.module.css";
 
 export default function Home() {
+  const featuredProducts = productGroups
+    .flatMap((featuredGroup) => featuredGroup.products)
+    .filter((product) => product.tags.includes('featured'))
+    .slice(0, 4); // Filter - show 4 of the products with featured tag
+
   const heroSlides = [
     <div
       key="1"
@@ -41,8 +48,19 @@ export default function Home() {
     </div>,
   ];
   return (
-    <main>
+    <main className={styles.page}>
       <Carousel slides={heroSlides} autoPlayInterval={5000} />
+      <section
+        className={styles.products}
+        aria-labelledby="featured-products-heading"
+      >
+        <h2 id="featured-products-heading">Featured products</h2>
+        <div className={styles.grid}>
+          {featuredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
