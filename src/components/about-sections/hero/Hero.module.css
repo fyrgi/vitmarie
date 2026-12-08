@@ -4,7 +4,7 @@
     justify-content: center;
     gap: 0.5rem;
 
-    min-height: 540px;
+    min-height: 400px;
     padding-inline: 1rem;
 
     background-color: lightblue;
@@ -18,12 +18,12 @@
 
 @media screen and (max-width: 768px) {
     .hero {
-        min-height: 400px;
+        min-height: 300px;
     }
 }
 
 @media screen and (max-width: 540px) {
     .hero {
-        min-height: 300px;
+        min-height: 200px;
     }
 }
