@@ -1,12 +1,12 @@
+import styles from "./About.module.css";
 import Hero from "../../components/about-sections/hero/Hero";
-import "./About.module.css";
+import AboutUs from "../../components/about-sections/about-us/AboutUs";
 
 export default function About() {
   return (
-    <main>
-      <h1>About us</h1>
+    <main className={styles.about}>
       <Hero />
-      {/* About section */}
+      <AboutUs />
       {/* FAQ section */}
       {/* Contact section */}
     </main>

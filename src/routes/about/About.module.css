@@ -1,0 +1,17 @@
+.about {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+}
+
+@media screen and (max-width: 768px) {
+    .about {
+        gap: 3.5rem;
+    }
+}
+
+@media screen and (max-width: 540px) {
+    .about {
+        gap: 2rem;
+    }
+}
