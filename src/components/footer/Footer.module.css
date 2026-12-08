@@ -4,3 +4,15 @@
     padding-block: 0.5rem;
     padding-inline: 1rem;
 }
+
+@media screen and (max-width: 768px) {
+    .footer {
+        margin-top: 3.5rem;
+    }
+}
+
+@media screen and (max-width: 540px) {
+    .footer {
+        margin-top: 2rem;
+    }
+}
