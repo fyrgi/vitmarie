@@ -1,0 +1,35 @@
+.navbar {
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    background-color: #2f4a3a;
+    color: #fefefe;
+}
+
+.logo {
+    height: 4rem;
+    justify-self: start;
+    object-fit: contain;
+    object-position: center;
+    cursor: pointer;
+}
+
+.links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.links .active{
+    color: red;
+}
+
+.signin,
+.myPage {
+    justify-self: end;
+}
