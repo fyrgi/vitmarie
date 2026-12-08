@@ -1,8 +1,9 @@
-.aboutUs{
-padding: 1rem;
+.aboutUs {
+    padding: 1rem;
 }
 
-.content{
-    margin-inline: auto;
+.content {
+    width: 100%;
     max-width: 1200px;
+    margin-inline: auto;
 }
