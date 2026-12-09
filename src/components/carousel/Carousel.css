@@ -1,28 +1,28 @@
-.wrapper {
+.carousel {
   position: relative;
   width: 100%;
   overflow: hidden;
 }
 
-.track {
+.carousel__track {
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none; /* Firefox */
 }
 
-.track::-webkit-scrollbar {
+.carousel__track::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Edge */
 }
 
-.slide {
+.carousel__slide {
   flex: 0 0 100%;
   width: 100%;
   scroll-snap-align: start;
 }
 
 /* Navigation Arrows */
-.btn {
+.carousel__btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -39,20 +39,20 @@
   place-items: center;
 }
 
-.btn:hover {
+.carousel__btn:hover {
   background: rgba(0, 0, 0, 0.8);
 }
 
-.prev {
+.carousel__btn--prev {
   left: 16px;
 }
 
-.next {
+.carousel__btn--next {
   right: 16px;
 }
 
 /* Pagination Dots */
-.dots {
+.carousel__dots {
   position: absolute;
   bottom: 16px;
   left: 50%;
@@ -62,7 +62,7 @@
   z-index: 10;
 }
 
-.dot {
+.carousel__dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -73,7 +73,7 @@
   transition: background 0.2s, transform 0.2s;
 }
 
-.dot.active {
+.carousel__dot--active {
   background: white;
   transform: scale(1.2);
 }

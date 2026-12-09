@@ -1,15 +1,24 @@
-import "./MyPage.module.css";
+// LOGIN: this whole file is NEW content (replaces the group's stub
+// "return <h1>My Page</h1>"). Updated after the fix/about merge: the empty
+// CSS module import was removed from the stub on dev, so it is gone here too.
 import { startTransition } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../../components/login/useAuth";
 import ProtectedRoute from "../../components/login/ProtectedRoute";
 
-// My Page (route: /my-page, already registered in main.jsx by the group) Only reachable when logged in. 
+// ---------------------------------------------------------------------------
+// My Page (route: /my-page, already registered in main.jsx by the group)
+// ---------------------------------------------------------------------------
+// Only reachable when logged in. Ported from Knappen's pages/MyPage.jsx.
+//
+// CHANGED from Knappen:
+// - English texts and English mock data.
 // - NO cart section. Another group member builds the cart; when it is done,
 //   a cart summary can be added where the TODO comment is below.
 // - The page guards ITSELF with <ProtectedRoute> (see MyPage at the bottom),
 //   so main.jsx does not need to change for this page.
 // - No CSS import of our own (the group adds shared CSS later).
+// ---------------------------------------------------------------------------
 
 // Mock personal info, the same for every user. Only the username is real
 // (from the auth context), because register only asks for a username and a

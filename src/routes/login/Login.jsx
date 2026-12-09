@@ -1,13 +1,18 @@
-// The group adds shared CSS later, so we leave this line as it was.
-import "./Login.module.css";
+// LOGIN: this whole file is NEW content (replaces the group's stub
+// "return <h1>Login</h1>"). Updated after the fix/about merge: the empty
+// CSS module import was removed from the stub on dev, so it is gone here too.
 import { Link } from "react-router";
 import LoginForm from "../../components/login/LoginForm";
 import { useAuth } from "../../components/login/useAuth";
 
+// ---------------------------------------------------------------------------
 // Login page (route: /login, already registered in main.jsx by the group)
+// ---------------------------------------------------------------------------
 // Shows the LoginForm, or a short message if the visitor is already logged
 // in (no point in logging in twice).
-
+// Ported from Knappen's pages/Login.jsx: texts in English, paths changed
+// (/logga-in -> /login, /registrera -> /register, /mina-sidor -> /my-page),
+// and the Knappen-only CSS classes (btn, page, ...) removed.
 export default function Login() {
   const { user, isLoggedIn, logout } = useAuth();
 

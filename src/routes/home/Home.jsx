@@ -1,7 +1,7 @@
 import Carousel from "../../components/carousel/Carousel";
 import ProductCard from "../../components/product/ProductCard";
 import { product as productGroups } from "../../data/products";
-import styles from "./Home.module.css";
+import "./Home.css";
 
 export default function Home() {
   const featuredProducts = productGroups
@@ -48,14 +48,14 @@ export default function Home() {
     </div>,
   ];
   return (
-    <main className={styles.page}>
+    <main className="home">
       <Carousel slides={heroSlides} autoPlayInterval={5000} />
       <section
-        className={styles.products}
+        className="home__products"
         aria-labelledby="featured-products-heading"
       >
         <h2 id="featured-products-heading">Featured products</h2>
-        <div className={styles.grid}>
+        <div className="home__grid">
           {featuredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

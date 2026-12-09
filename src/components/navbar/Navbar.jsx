@@ -1,6 +1,7 @@
-// startTransition is needed for the Sign out button, see handleSignOut.
+// LOGIN: CHANGED. useState is no longer needed (the fake isSignedIn state is
+// gone). startTransition is needed for the Sign out button, see handleSignOut.
 import { startTransition } from "react";
-import styles from "./styles.module.css";
+import "./styles.css";
 import Logo from "../../assets/logo/vitmarie-logo.webp";
 // LOGIN: CHANGED. useNavigate added, to go to the start page on sign out.
 import { Link, NavLink, useNavigate } from "react-router";
@@ -39,32 +40,32 @@ export default function Navbar() {
   // an extra element to the HTML. The "signed out" part is unchanged.
   const accountLink = isSignedIn ? (
     <>
-      <Link to="/my-page" className={styles.myPage} onClick={closeMenu}>
+      <Link to="/my-page" className="navbar__my-page" onClick={closeMenu}>
         My Page
       </Link>
       {/* LOGIN: NEW. A <button>, not a link: signing out is an action, not
-          a page to go to. styles.signOut does not exist yet; the navbar
-          owner can add a .signOut class to the CSS (until then the button
-          just has no class, which is harmless). */}
-      <button type="button" className={styles.signOut} onClick={handleSignOut}>
+          a page to go to. The class "navbar__sign-out" follows the navbar's
+          naming; it has no CSS yet, the navbar owner can add it to
+          styles.css (until then it is harmless). */}
+      <button type="button" className="navbar__sign-out" onClick={handleSignOut}>
         Sign out
       </button>
     </>
   ) : (
-    <Link to="/login" className={styles.signin} onClick={closeMenu}>
+    <Link to="/login" className="navbar__signin" onClick={closeMenu}>
       Sign in
     </Link>
   );
 
   return (
-    <nav className={styles.navbar}>
-      <Link to="/" className={styles.logoLink} onClick={closeMenu}>
-        <img src={Logo} alt="Logo" className={styles.logo} />
+    <nav className="navbar">
+      <Link to="/" className="navbar__logo-link" onClick={closeMenu}>
+        <img src={Logo} alt="Logo" className="navbar__logo" />
       </Link>
 
       <div
         id="primary-navigation"
-        className={`${styles.links} ${isMenuOpen ? styles.linksOpen : ""}`}
+        className={`navbar__links ${isMenuOpen ? "navbar__links--open" : ""}`}
       >
         <NavLink to="/" onClick={closeMenu}>
           Home
@@ -80,21 +81,21 @@ export default function Navbar() {
         </NavLink>
       </div>
 
-      <div className={styles.actions}>
+      <div className="navbar__actions">
         {accountLink}
         <button
           type="button"
-          className={`${styles.menuButton} ${
-            isMenuOpen ? styles.menuButtonOpen : ""
+          className={`navbar__menu-button ${
+            isMenuOpen ? "navbar__menu-button--open" : ""
           }`}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
           aria-controls="primary-navigation"
           onClick={toggleMenu}
         >
-          <span className={styles.menuBar} aria-hidden="true" />
-          <span className={styles.menuBar} aria-hidden="true" />
-          <span className={styles.menuBar} aria-hidden="true" />
+          <span className="navbar__menu-bar" aria-hidden="true" />
+          <span className="navbar__menu-bar" aria-hidden="true" />
+          <span className="navbar__menu-bar" aria-hidden="true" />
         </button>
       </div>
     </nav>
