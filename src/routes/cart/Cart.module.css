@@ -1,5 +1,7 @@
 .page {
-  padding-inline: 5rem;
+  width: calc(100% - 2rem);
+  max-width: 1200px;
+  margin: 3rem auto;
 }
 
 .cartHeader {
