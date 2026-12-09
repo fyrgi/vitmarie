@@ -1,14 +1,41 @@
-import "./Faq.css";
+import { useId, useState } from "react";
+import "./FaqCard.css";
 
-function FaqCard({ question, answer }) {
+export default function FaqCard({ question, answer }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const contentId = useId();
+
   return (
     <section className="faq__card">
-      <h3 className="faq__question">{question}</h3>
-      <div className="faq__info">
-        <p>{answer}</p>
+      <h3 className="faq__heading">
+        <button
+          type="button"
+          className="faq__question"
+          aria-expanded={isOpen}
+          aria-controls={contentId}
+          onClick={() => setIsOpen((prev) => !prev)}
+        >
+          <span>{question}</span>
+          <span
+            className={`faq__icon ${isOpen ? "faq__icon--open" : ""}`}
+            aria-hidden="true"
+          >
+            +
+          </span>
+        </button>
+      </h3>
+
+      <div
+        id={contentId}
+        className={`faq__collapse ${isOpen ? "faq__collapse--open" : ""}`}
+        aria-hidden={!isOpen}
+      >
+        <div className="faq__collapse-inner">
+          <div className="faq__info">
+            <p>{answer}</p>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
-
-export default FaqCard;
