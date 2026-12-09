@@ -6,14 +6,18 @@ import styles from "./Cart.module.css";
 export default function Cart() {
   return (
     <main className={styles.page}>
-      <div className={styles.cartHeader}>
-        <h1>Your cart (item count)</h1>
-        <Link to='/products'>Continue shopping</Link>
-        <div className={styles.notice}>
-          <p>Notice: Items in your cart are not reserved until you pay.</p>
+      <div className={styles.content}>
+        <div className={styles.cartHeader}>
+          <h1>Your cart (item count)</h1>
+          <Link to='/products'>Continue shopping</Link>
+          <div className={styles.notice}>
+            <p>Notice: Items in your cart are not reserved until you pay.</p>
+          </div>
         </div>
+        <ul className={styles.cartList}>
+          <CartItem />
+        </ul>
       </div>
-      <CartItem />
       <OrderSummary />
     </main>)
 }
