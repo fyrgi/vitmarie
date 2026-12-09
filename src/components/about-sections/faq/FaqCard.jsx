@@ -7,7 +7,7 @@ export default function FaqCard({ question, answer }) {
 
   return (
     <section className="faq__card">
-      <h3 className="faq__heading">
+      <p className="faq__heading">
         <button
           type="button"
           className="faq__question"
@@ -23,7 +23,7 @@ export default function FaqCard({ question, answer }) {
             +
           </span>
         </button>
-      </h3>
+      </p>
 
       <div
         id={contentId}
