@@ -1,5 +1,5 @@
 import { useState } from "react";
-import styles from "./styles.module.css";
+import "./styles.css";
 import Logo from "../../assets/logo/vitmarie-logo.webp";
 import { Link, NavLink } from "react-router";
 import useMenuToggle from "./useMenuToggle";
@@ -13,24 +13,24 @@ export default function Navbar() {
   } = useMenuToggle();
 
   const accountLink = isSignedIn ? (
-    <Link to="/my-page" className={styles.myPage} onClick={closeMenu}>
+    <Link to="/my-page" className="navbar__my-page" onClick={closeMenu}>
       My Page
     </Link>
   ) : (
-    <Link to="/login" className={styles.signin} onClick={closeMenu}>
+    <Link to="/login" className="navbar__signin" onClick={closeMenu}>
       Sign in
     </Link>
   );
 
   return (
-    <nav className={styles.navbar}>
-      <Link to="/" className={styles.logoLink} onClick={closeMenu}>
-        <img src={Logo} alt="Logo" className={styles.logo} />
+    <nav className="navbar">
+      <Link to="/" className="navbar__logo-link" onClick={closeMenu}>
+        <img src={Logo} alt="Logo" className="navbar__logo" />
       </Link>
 
       <div
         id="primary-navigation"
-        className={`${styles.links} ${isMenuOpen ? styles.linksOpen : ""}`}
+        className={`navbar__links ${isMenuOpen ? "navbar__links--open" : ""}`}
       >
         <NavLink to="/" onClick={closeMenu}>
           Home
@@ -46,21 +46,21 @@ export default function Navbar() {
         </NavLink>
       </div>
 
-      <div className={styles.actions}>
+      <div className="navbar__actions">
         {accountLink}
         <button
           type="button"
-          className={`${styles.menuButton} ${
-            isMenuOpen ? styles.menuButtonOpen : ""
+          className={`navbar__menu-button ${
+            isMenuOpen ? "navbar__menu-button--open" : ""
           }`}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
           aria-controls="primary-navigation"
           onClick={toggleMenu}
         >
-          <span className={styles.menuBar} aria-hidden="true" />
-          <span className={styles.menuBar} aria-hidden="true" />
-          <span className={styles.menuBar} aria-hidden="true" />
+          <span className="navbar__menu-bar" aria-hidden="true" />
+          <span className="navbar__menu-bar" aria-hidden="true" />
+          <span className="navbar__menu-bar" aria-hidden="true" />
         </button>
       </div>
     </nav>
