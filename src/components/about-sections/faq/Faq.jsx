@@ -1,4 +1,5 @@
 import "./Faq.css";
+import FaqCard from './FaqCard.jsx';
 
 const faqData = [
   {
@@ -30,12 +31,11 @@ export default function AboutUs() {
         <h2>FAQ</h2>
         <div className="faq__grid">
           {faqData.map((item, index) => (
-            <section key={index} className="faq__card">
-              <h3 className="faq__question">{item.question}</h3>
-              <div className="faq__info">
-                <p>{item.answer}</p>
-              </div>
-            </section>
+            <FaqCard
+              key={index}
+              question={item.question}
+              answer={item.answer}
+            />
           ))}
         </div>
       </div>
