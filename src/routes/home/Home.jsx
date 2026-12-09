@@ -1,5 +1,5 @@
 import Carousel from "../../components/carousel/Carousel";
-import ProductCard from "../../components/product/ProductCard";
+import ProductCard from "../../components/productcard/ProductCard";
 import { product as productGroups } from "../../data/products";
 import styles from "./Home.module.css";
 
