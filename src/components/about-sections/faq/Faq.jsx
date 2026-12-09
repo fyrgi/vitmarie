@@ -5,33 +5,33 @@ const faqData = [
   {
     question: "How does sizing work?",
     answer:
-      "Vintage sizes vary by era, so each listing includes flat-lay measurements in centimeters alongside a modern size estimate."
+      "Vintage sizes vary by era, so each listing includes flat-lay measurements in centimeters alongside a modern size estimate.",
   },
   {
     question: "What condition are items in?",
     answer:
-      "Every piece is inspected, cleaned, and graded. Any minor wear or patina consistent with age is noted in the description."
+      "Every piece is inspected, cleaned, and graded. Any minor wear or patina consistent with age is noted in the description.",
   },
   {
     question: "How fast is shipping?",
     answer:
-      "Orders ship within 1–2 business days and typically arrive in 3–5 business days with full tracking."
+      "Orders ship within 1–2 business days and typically arrive in 3–5 business days with full tracking.",
   },
   {
     question: "Can I return an item?",
     answer:
-      "Yes, we accept returns within 14 days of delivery as long as the garment is unworn and in its original condition."
+      "Yes, we accept returns within 14 days of delivery as long as the garment is unworn and in its original condition.",
   },
   {
     question: "Are pieces one-of-a-kind?",
     answer:
-      "Most of our garments are single vintage finds—once a piece sells out, we cannot restock the exact same item."
+      "Most of our garments are single vintage finds—once a piece sells out, we cannot restock the exact same item.",
   },
   {
     question: "How should I wash them?",
     answer:
-      "We recommend gentle cold hand-washing or air-drying to preserve vintage fabrics, dyes, and stitching."
-  }
+      "We recommend gentle cold hand-washing or air-drying to preserve vintage fabrics, dyes, and stitching.",
+  },
 ];
 
 const COLUMN_COUNT = 3;
