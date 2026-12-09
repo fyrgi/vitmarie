@@ -1,100 +1,42 @@
 import "./Faq.css";
 
+const faqData = [
+  {
+    question: "What is your service?",
+    answer: "Our service provides state-of-the-art solutions for modern digital needs. We focus on quality and innovation."
+  },
+  {
+    question: "How long does delivery take?",
+    answer: "Most items are delivered within 5-7 business days, depending on location."
+  },
+  {
+    question: "What payment methods do you accept?",
+    answer: "We accept all major credit cards, PayPal, and other secure payment options."
+  },
+  {
+    question: "Can I customize my order?",
+    answer: "Yes, we offer customization options for most of our products. Please contact support for details."
+  },
+  {
+    question: "What is your return policy?",
+    answer: "We offer a 30-day return policy for most items, provided they are unused and in original condition."
+  }
+];
+
 export default function AboutUs() {
   return (
     <section className="faq">
       <div className="faq__content">
         <h2>FAQ</h2>
         <div className="faq__grid">
-          <section className="faq__card">
-            <h3 className="faq__question">Question 1</h3>
-            <div className="faq__info">
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi
-                officia autem illum, adipisci alias eos quis nisi sint quibusdam
-                temporibus consectetur reprehenderit maxime itaque aut corrupti
-                obcaecati in eum voluptate blanditiis tenetur esse!
-              </p>
-            </div>
-          </section>
-          <section className="faq__card">
-            <h3 className="faq__question">Question 1</h3>
-            <div className="faq__info">
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi
-                officia autem illum, adipisci alias eos quis nisi sint quibusdam
-                temporibus consectetur reprehenderit maxime itaque aut corrupti
-                obcaecati in eum voluptate blanditiis tenetur esse!
-              </p>
-            </div>
-          </section>
-          <section className="faq__card">
-            <h3 className="faq__question">Question 1</h3>
-            <div className="faq__info">
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi
-                officia autem illum, adipisci alias eos quis nisi sint quibusdam
-                temporibus consectetur reprehenderit maxime itaque aut corrupti
-                obcaecati in eum voluptate blanditiis tenetur esse!
-              </p>
-            </div>
-          </section>
-          <section className="faq__card">
-            <h3 className="faq__question">Question 1</h3>
-            <div className="faq__info">
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi
-                officia autem illum, adipisci alias eos quis nisi sint quibusdam
-                temporibus consectetur reprehenderit maxime itaque aut corrupti
-                obcaecati in eum voluptate blanditiis tenetur esse!
-              </p>
-            </div>
-          </section>
-          <section className="faq__card">
-            <h3 className="faq__question">Question 1</h3>
-            <div className="faq__info">
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi
-                officia autem illum, adipisci alias eos quis nisi sint quibusdam
-                temporibus consectetur reprehenderit maxime itaque aut corrupti
-                obcaecati in eum voluptate blanditiis tenetur esse!
-              </p>
-            </div>
-          </section>
-          <section className="faq__card" id="contact">
-            <h3 className="faq__question">Got other questions?</h3>
-            <div className="faq__info">
-              <form className="faq__form">
-                <label className="faq__label">
-                  Email
-                  <input
-                    className="faq__input"
-                    type="email"
-                    name="email"
-                    id="email"
-                  />
-                </label>
-                <label className="faq__label">
-                  Name
-                  <input
-                    className="faq__input"
-                    type="text"
-                    name="name"
-                    id="name"
-                  />
-                </label>
-                <label className="faq__label">
-                  Message
-                  <textarea
-                    className="faq__textarea"
-                    name="message"
-                    id="message"
-                  ></textarea>
-                </label>
-                <input className="faq__submit" type="submit" value="Send" />
-              </form>
-            </div>
-          </section>
+          {faqData.map((item, index) => (
+            <section key={index} className="faq__card">
+              <h3 className="faq__question">{item.question}</h3>
+              <div className="faq__info">
+                <p>{item.answer}</p>
+              </div>
+            </section>
+          ))}
         </div>
       </div>
     </section>
