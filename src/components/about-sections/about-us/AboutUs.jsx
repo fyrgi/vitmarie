@@ -1,6 +1,5 @@
 import "./AboutUs.css";
 import imageOne from "../../../assets/about-us/about-us-1.webp";
-import imageTwo from "../../../assets/about-us/about-us-2.webp";
 
 export default function AboutUs() {
   return (
@@ -18,7 +17,6 @@ export default function AboutUs() {
           </p>
         </div>
         <img src={imageOne} alt="" />
-        <img src={imageTwo} alt="" />
       </div>
     </section>
   );
