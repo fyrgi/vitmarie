@@ -2,7 +2,7 @@
 // gone). startTransition is needed for the Sign out button, see handleSignOut.
 import { startTransition } from "react";
 import "./styles.css";
-import Logo from "../../assets/logo/vitmarie-logo.webp";
+import Logo from "/images/vitmarie-logo.webp";
 // LOGIN: CHANGED. useNavigate added, to go to the start page on sign out.
 import { Link, NavLink, useNavigate } from "react-router";
 import useMenuToggle from "./useMenuToggle";
