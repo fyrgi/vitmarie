@@ -1,4 +1,4 @@
-import "./ProductCard.css";
+import "./productcard.css";
 import { Link } from "react-router";
 
 const priceFormatter = new Intl.NumberFormat("sv-SE", {
