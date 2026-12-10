@@ -1,4 +1,4 @@
-import styles from './Carousel.module.css';
+import './Carousel.css';
 import useCarousel from './useCarousel';
 
 export default function Carousel({ slides = [], autoPlayInterval = 0 }) {
@@ -20,7 +20,7 @@ export default function Carousel({ slides = [], autoPlayInterval = 0 }) {
 
   return (
     <div
-      className={styles.wrapper}
+      className="carousel"
       role="region"
       aria-label="Hero Carousel"
       onMouseEnter={handlePause}
@@ -29,7 +29,7 @@ export default function Carousel({ slides = [], autoPlayInterval = 0 }) {
       onBlur={handlePlay}
     >
       {/* Scrollable Track */}
-      <div className={styles.track} ref={sliderRef} onScroll={handleScroll}>
+      <div className="carousel__track" ref={sliderRef} onScroll={handleScroll}>
         {extendedSlides.map((slide, domIndex) => {
           const isClone = hasLoop && (domIndex === 0 || domIndex === count + 1);
           const realIndex = hasLoop ? (domIndex - 1 + count) % count : domIndex;
@@ -37,7 +37,7 @@ export default function Carousel({ slides = [], autoPlayInterval = 0 }) {
           return (
             <div
               key={isClone ? `clone-${domIndex}` : slide.key || domIndex}
-              className={styles.slide}
+              className="carousel__slide"
               aria-hidden={isClone || activeIndex !== realIndex}
             >
               {slide}
@@ -51,7 +51,7 @@ export default function Carousel({ slides = [], autoPlayInterval = 0 }) {
         <>
           <button
             type="button"
-            className={`${styles.btn} ${styles.prev}`}
+            className="carousel__btn carousel__btn--prev"
             onClick={handlePrev}
             aria-label="Previous slide"
           >
@@ -59,20 +59,22 @@ export default function Carousel({ slides = [], autoPlayInterval = 0 }) {
           </button>
           <button
             type="button"
-            className={`${styles.btn} ${styles.next}`}
+            className="carousel__btn carousel__btn--next"
             onClick={handleNext}
             aria-label="Next slide"
           >
             ❯
           </button>
 
-          <div className={styles.dots}>
+          <div className="carousel__dots">
             {slides.map((_, index) => (
               <button
                 type="button"
                 key={index}
                 tabIndex={-1}
-                className={`${styles.dot} ${activeIndex === index ? styles.active : ''}`}
+                className={`carousel__dot ${
+                  activeIndex === index ? 'carousel__dot--active' : ''
+                }`}
                 onClick={() => scrollToSlide(index)}
                 aria-label={`Go to slide ${index + 1}`}
               />
