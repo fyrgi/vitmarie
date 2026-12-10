@@ -1,17 +1,17 @@
-import styles from './CartItem.module.css';
+import './CartItem.css';
 import productImage from '../../assets/products/dress-001.jpg';
 export default function CartItem() {
   return (
-    <li className={styles.cartItem}>
-      <div className={styles.cardContent}>
+    <li className="cart-item">
+      <div className="cart-item__content">
         <img src={productImage} alt="Product name" />
-        <div className={styles.cardCenter}>
-          <h2 className={styles.name}>Product name</h2>
+        <div className="cart-item__info">
+          <h2 className="cart-item__name">Product name</h2>
           <p>Size</p>
-          <button type="button" className={styles.remove}>Remove</button>
+          <button type="button" className="cart-item__remove">Remove</button>
         </div>
-        <div className={styles.cardRight}>
-          <p className={styles.price}>Price</p>
+        <div className="cart-item__details">
+          <p className="cart-item__price">Price</p>
           <p>Qty 1</p>
         </div>
       </div>
