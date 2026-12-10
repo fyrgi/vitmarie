@@ -1,5 +1,6 @@
 import "./productcard.css";
 import { Link } from "react-router";
+import AddToCart from "../cart/AddToCart";
 
 const priceFormatter = new Intl.NumberFormat("sv-SE", {
   style: "currency",
@@ -33,9 +34,7 @@ export default function ProductCard({ product }) {
           )}
           <span>{priceFormatter.format(salePrice)}</span>
         </p>
-        <button className="product-card__button" type="button" onClick={() => console.log(`Added ${product.title} to cart`)}>
-          Add to Cart
-        </button>
+        <AddToCart productId={product.id}/>
       </div>
     </article>
   );
