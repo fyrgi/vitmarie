@@ -1,7 +1,7 @@
 
 import { useMemo, useState } from "react";
 import CategoriesSidebar from "../../components/categories-sidebar/CategoriesSidebar";
-import ProductCard from "../../components/product/ProductCard";
+import ProductCard from "../../components/productcard/ProductCard";
 import SearchBar from "../../components/search-bar/SearchBar";
 import { product } from "../../data/products";
 import styles from "./Products.module.css";
