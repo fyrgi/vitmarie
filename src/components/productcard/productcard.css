@@ -49,3 +49,7 @@
   outline: 3px solid var(--color-brand-primary);
   outline-offset: var(--space-xs);
 }
+
+.product-card__link {
+  text-decoration: none;
+}
