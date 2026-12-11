@@ -1,6 +1,6 @@
 import { startTransition } from "react";
 import "./Navbar.css";
-import Logo from "../../assets/logo/vitmarie-logo.webp";
+import Logo from "/images/vitmarie-logo.webp";
 import { Link, NavLink, useNavigate } from "react-router";
 import useMenuToggle from "./useMenuToggle";
 import { useAuth } from "../login/useAuth";
