@@ -18,7 +18,8 @@ import Footer from "./components/footer/Footer";
 import Navbar from "./components/navbar/Navbar";
 // LOGIN: NEW import. AuthProvider holds the login state for the whole app.
 import AuthProvider from "./components/login/AuthProvider";
-import Register from "./routes/register/Register"; 
+import Register from "./routes/register/Register";
+import CartProvider from "./components/cart/CartProvider";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -29,20 +30,22 @@ createRoot(document.getElementById("root")).render(
           Navbar needs to know if someone is logged in.
           A future <CartProvider> goes INSIDE this one (agreed order). */}
       <AuthProvider>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/products/:id" element={<Product />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/thank-you" element={<ThankYou />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/my-page" element={<MyPage />} />
-        <Route path="/about" element={<About />} />
-      </Routes>
-      <Footer />
-    </AuthProvider>
+        <CartProvider>
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/products/:id" element={<Product />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/thank-you" element={<ThankYou />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/my-page" element={<MyPage />} />
+            <Route path="/about" element={<About />} />
+          </Routes>
+          <Footer />
+        </CartProvider>
+      </AuthProvider>
       {/* LOGIN: end of the AuthProvider wrapper. */}
     </BrowserRouter>
   </StrictMode>,

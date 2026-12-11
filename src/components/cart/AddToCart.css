@@ -14,3 +14,10 @@
   outline: 3px solid var(--color-brand-primary);
   outline-offset: var(--space-xs);
 }
+
+.add-to-cart:disabled {
+  background: #ffffff;
+  border: 1px solid var(--color-deep-bottle-green);
+  color: var(--color-deep-bottle-green);
+  cursor: default;
+}
