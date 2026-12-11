@@ -2,6 +2,7 @@ import { startTransition } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../../components/login/useAuth";
 import ProtectedRoute from "../../components/login/ProtectedRoute";
+import Favorites from "../../components/favorites/Favorites";
 
 const mockInfo = {
   fullName: "Alex Andersson",
@@ -64,6 +65,8 @@ function MyPageContent() {
           Sign out
         </button>
       </section>
+
+      <Favorites />
 
     </section>
   );

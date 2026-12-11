@@ -1,24 +1,24 @@
 .faq {
-    padding-block: 4rem;
-    padding-inline: 1rem;
-    background: #dddddd;
+    padding-block: var(--space-3xl);
+    padding-inline: var(--space-md);
+    background: var(--color-bg-surface);
 }
 
 .faq__content {
     width: 100%;
-    max-width: 1200px;
+    max-width: var(--container-max);
     margin-inline: auto;
 }
 
 .faq__grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: var(--space-md);
     justify-content: center;
 }
 
 .faq__card {
-    background-color: #ffffff;
+    background-color: var(--color-text-inverse);
     flex-basis: 30%;
     flex-grow: 1;
     min-width: 300px;
