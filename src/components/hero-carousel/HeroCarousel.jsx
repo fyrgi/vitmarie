@@ -1,10 +1,10 @@
 import Carousel from "../carousel/Carousel";
 import HeroSlide from "../hero-slide/HeroSlide";
-import heroImage from "../../assets/about-us/hero-1.webp";
-import aboutImage from "../../assets/about-us/about-us-1.webp";
-import dress1 from "../../assets/products/dress-001.jpg";
-import dress4 from "../../assets/products/dress-004.jpg";
-import jacket1 from "../../assets/products/jacket-001.jpg";
+import heroImage from "../../assets/hero-slides/new-season.webp";
+import aboutImage from "../../assets/hero-slides/values-why.webp";
+import dress1 from "../../assets/hero-slides/blue-sun-dress.webp";
+import dress4 from "../../assets/hero-slides/yellow-dress-sale.webp";
+import jacket1 from "../../assets/hero-slides/jacket-blazer.webp";
 
 const defaultSlides = [
   {
