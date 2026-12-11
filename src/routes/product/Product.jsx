@@ -1,4 +1,5 @@
-import { useLocation, useNavigate, useParams, Link } from "react-router";
+
+import { useLocation, useNavigate, useParams } from "react-router";
 import { useAuth } from "../../components/login/useAuth";
 import { useFavorites } from "../../hooks/useFavorites";
 import CategoriesSidebar from "../../components/categories-sidebar/CategoriesSidebar";
@@ -6,6 +7,7 @@ import ProductAccordion from "../../components/product-accordion/ProductAccordio
 import ProductGallery from "../../components/product-gallery/ProductGallery";
 import ProductPrice from "../../components/product-price/ProductPrice";
 import { product as productDb } from "../../data/products";
+import NotFound from "../not-found/NotFound";
 import "./Product.css";
 import "../../styles/index.css";
 
@@ -15,6 +17,7 @@ export default function Product() {
   const location = useLocation();
   const { isLoggedIn } = useAuth();
   const { isFavorite, toggleFavorite } = useFavorites();
+
   const productsList = productDb.flatMap((group) => group.products);
   const product = productsList.find((item) => item.id === Number(id));
 
@@ -27,16 +30,9 @@ export default function Product() {
     navigate(destination);
   }
 
+  // Display the shared 404 page when the requested product doesn't exist.
   if (!product) {
-    //Can be replaced with a 404 page later.
-    return (
-      <main className="product-not-found">
-        <h1>Product not found</h1>
-        <Link to={`/`}>
-          <h3>Back to Home</h3>
-        </Link>
-      </main>
-    );
+    return <NotFound />;
   }
 
   function handleFavoriteClick() {
@@ -52,7 +48,10 @@ export default function Product() {
 
   const favorite = isFavorite(product.id);
 
-  const categories = [...new Set(productsList.map((item) => item.category))].sort();
+  const categories = [
+    ...new Set(productsList.map((item) => item.category)),
+  ].sort();
+
   const categoryCounts = productsList.reduce(
     (counts, item) => {
       counts[item.category] = (counts[item.category] || 0) + 1;
@@ -61,6 +60,7 @@ export default function Product() {
     },
     { all: 0 },
   );
+
   const measurements = Object.entries(product.size?.measurementsCm ?? {});
   const careInstructions = product.materialsAndCare?.careInstructions ?? [];
   const era = product.era;
@@ -129,6 +129,7 @@ export default function Product() {
           >
             Add to cart
           </button>
+
           <button
             className={`product-details__favorite${favorite ? " is-active" : ""}`}
             type="button"
@@ -195,6 +196,7 @@ export default function Product() {
               {product.materialsAndCare?.materials ??
                 "Material details are not available."}
             </p>
+
             {careInstructions.length > 0 && (
               <ul>
                 {careInstructions.map((instruction) => (

@@ -1,4 +1,4 @@
-
+import NotFound from "./routes/not-found/NotFound";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles/fonts.css";
@@ -43,6 +43,7 @@ createRoot(document.getElementById("root")).render(
             <Route path="/register" element={<Register />} />
             <Route path="/my-page" element={<MyPage />} />
             <Route path="/about" element={<About />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
           <Footer />
         </FavoritesProvider>

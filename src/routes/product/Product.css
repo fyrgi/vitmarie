@@ -194,10 +194,6 @@
   font-weight: 600;
 }
 
-.product-not-found {
-  width: min(calc(100% - 2rem), 88rem);
-  margin: var(--space-2xl) auto;
-}
 
 @media (max-width: 1000px) {
   .product-layout {
