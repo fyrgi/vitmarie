@@ -5,6 +5,7 @@ import { startTransition } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../../components/login/useAuth";
 import ProtectedRoute from "../../components/login/ProtectedRoute";
+import Favorites from "../../components/favorites/Favorites";
 
 // ---------------------------------------------------------------------------
 // My Page (route: /my-page, already registered in main.jsx by the group)
@@ -102,6 +103,8 @@ function MyPageContent() {
           Sign out
         </button>
       </section>
+
+      <Favorites />
 
       {/* TODO (cart): when the cart is done, a cart summary can go here.
           Agree with the cart developer on which component to import. */}

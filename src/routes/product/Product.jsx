@@ -1,4 +1,6 @@
-import { useNavigate, useParams } from "react-router";
+import { useLocation, useNavigate, useParams, Link } from "react-router";
+import { useAuth } from "../../components/login/useAuth";
+import { useFavorites } from "../../hooks/useFavorites";
 import CategoriesSidebar from "../../components/categories-sidebar/CategoriesSidebar";
 import ProductAccordion from "../../components/product-accordion/ProductAccordion";
 import ProductGallery from "../../components/product-gallery/ProductGallery";
@@ -10,6 +12,9 @@ import "../../styles/index.css";
 export default function Product() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { isLoggedIn } = useAuth();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const productsList = productDb.flatMap((group) => group.products);
   const product = productsList.find((item) => item.id === Number(id));
 
@@ -23,12 +28,29 @@ export default function Product() {
   }
 
   if (!product) {
+    //Can be replaced with a 404 page later.
     return (
       <main className="product-not-found">
         <h1>Product not found</h1>
+        <Link to={`/`}>
+          <h3>Back to Home</h3>
+        </Link>
       </main>
     );
   }
+
+  function handleFavoriteClick() {
+    if (!isLoggedIn) {
+      navigate("/login", {
+        state: { from: `${location.pathname}${location.search}` },
+      });
+      return;
+    }
+
+    toggleFavorite(product.id);
+  }
+
+  const favorite = isFavorite(product.id);
 
   const categories = [...new Set(productsList.map((item) => item.category))].sort();
   const categoryCounts = productsList.reduce(
@@ -108,14 +130,20 @@ export default function Product() {
             Add to cart
           </button>
           <button
-            className="product-details__favorite"
+            className={`product-details__favorite${favorite ? " is-active" : ""}`}
             type="button"
-            aria-label="Add to favorites"
+            onClick={handleFavoriteClick}
+            aria-label={
+              favorite
+                ? `Remove ${product.title} from favorites`
+                : `Add ${product.title} to favorites`
+            }
+            aria-pressed={favorite}
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
-              fill="none"
+              fill={favorite ? "currentColor" : "none"}
               xmlns="http://www.w3.org/2000/svg"
             >
               <path
@@ -125,7 +153,7 @@ export default function Product() {
                 strokeLinejoin="round"
               />
             </svg>
-            Add to favorites
+            {favorite ? "Remove from favorites" : "Add to favorites"}
           </button>
         </div>
 
