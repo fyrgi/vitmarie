@@ -1,4 +1,4 @@
-import { useLocation, useNavigate, useParams } from "react-router";
+import { useLocation, useNavigate, useParams, Link } from "react-router";
 import { useAuth } from "../../components/login/useAuth";
 import { useFavorites } from "../../hooks/useFavorites";
 import CategoriesSidebar from "../../components/categories-sidebar/CategoriesSidebar";
@@ -25,6 +25,18 @@ export default function Product() {
         : `/products?category=${encodeURIComponent(category)}`;
 
     navigate(destination);
+  }
+
+  if (!product) {
+    //Can be replaced with a 404 page later.
+    return (
+      <main className="product-not-found">
+        <h1>Product not found</h1>
+        <Link to={`/`}>
+          <h3>Back to Home</h3>
+        </Link>
+      </main>
+    );
   }
 
   function handleFavoriteClick() {
