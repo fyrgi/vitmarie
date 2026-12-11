@@ -1,11 +1,8 @@
 import "./productcard.css";
 import { Link } from "react-router";
 import AddToCart from "../cart/AddToCart";
+import { formatPrice } from "../../utils/formatPrice";
 
-const priceFormatter = new Intl.NumberFormat("sv-SE", {
-  style: "currency",
-  currency: "SEK",
-});
 
 export default function ProductCard({ product }) {
   const hasDiscount = product.discountPercentage > 0;
@@ -29,10 +26,10 @@ export default function ProductCard({ product }) {
         <p className="product-card__price">
           {hasDiscount && (
             <del className="product-card__old-price">
-              {priceFormatter.format(product.price)}
+              {formatPrice(product.price)}
             </del>
           )}
-          <span>{priceFormatter.format(salePrice)}</span>
+          <span>{formatPrice(salePrice)}</span>
         </p>
         <AddToCart productId={product.id}/>
       </div>
