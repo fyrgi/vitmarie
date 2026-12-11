@@ -44,6 +44,47 @@
   text-decoration: none;
 }
 
+/* FAVORITES: Separate control positioned over the product image. */
+.product-card__favorite {
+  position: absolute;
+  z-index: 2;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 50%;
+  background: var(--color-text-inverse);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.product-card__favorite svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.product-card__favorite:hover {
+  transform: scale(1.05);
+  background: var(--color-bg-card);
+}
+
+.product-card__favorite.is-active {
+  color: var(--color-deep-bottle-green);
+}
+
+.product-card__favorite:focus-visible {
+  outline: 3px solid var(--color-brand-primary);
+  outline-offset: 3px;
+}
+
 .product-card .product-price--card .discount-badge {
   position: absolute;
   z-index: 1;
