@@ -2,20 +2,27 @@ import { Link } from "react-router";
 import CartItem from "../../components/cart/CartItem";
 import OrderSummary from "../../components/cart/OrderSummary";
 import "./Cart.css";
-import { useCart } from "../../components/cart/CartContext";
-import {product} from "../../data/products";
+import { useCart, useSetCart } from "../../components/cart/CartContext";
+import { product } from "../../data/products";
 
 export default function Cart() {
   const cart = useCart();
+  const setCart = useSetCart();
   const products = product.flatMap((group) => group.products);
-  const cartItems = cart.map(c => products.find(p => p.id === c));
-  const listCartItems = cartItems.map ( ci =>
-    <CartItem 
-    key={ci.id}
-    thumbnail={ci.thumbnail}
-    title={ci.title}
-    price={ci.price * (1 - ci.discountPercentage / 100)}
-    size={ci.size.tagged}
+  const cartItems = cart
+    .map(c => products.find(p => p.id === c))
+    .filter(item => item !== undefined);
+  function onRemove(id) {
+    setCart(cart.filter(c => c !== id));
+  }
+  const listCartItems = cartItems.map(ci =>
+    <CartItem
+      key={ci.id}
+      thumbnail={ci.thumbnail}
+      title={ci.title}
+      price={ci.price * (1 - ci.discountPercentage / 100)}
+      size={ci.size.tagged}
+      onClick={() => onRemove(ci.id)}
     />
   )
 
@@ -25,7 +32,7 @@ export default function Cart() {
     <main className="cart-page">
       <div className="cart-page__content">
         <div className="cart-page__header">
-          <h1>Your cart (item count)</h1>
+          <h1>Your cart ({cartItems.length})</h1>
           <Link to='/products'>Continue shopping</Link>
           {!isEmpty && (
             <div className="cart-page__notice">

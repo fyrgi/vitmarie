@@ -42,3 +42,14 @@
     background-color: transparent;
     text-decoration: underline;
 }
+
+.cart-item__remove:hover {
+    color: var(--color-brand-accent);
+    text-decoration-thickness: 2px;
+}
+
+.cart-item__remove:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+}
+
