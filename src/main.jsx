@@ -12,18 +12,12 @@ import Products from "./routes/products/Products";
 import ThankYou from "./routes/thank-you/ThankYou";
 import Footer from "./components/footer/Footer";
 import Navbar from "./components/navbar/Navbar";
-// LOGIN: NEW import. AuthProvider holds the login state for the whole app.
 import AuthProvider from "./components/login/AuthProvider";
 import Register from "./routes/register/Register"; 
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      {/* LOGIN: NEW wrapper. Everything inside <AuthProvider> can call
-          useAuth(): the Navbar (Sign in / My Page), the login form, and
-          My Page. It must wrap Navbar too, not only <Routes>, because the
-          Navbar needs to know if someone is logged in.
-          A future <CartProvider> goes INSIDE this one (agreed order). */}
       <AuthProvider>
       <Navbar />
       <Routes>
@@ -39,7 +33,6 @@ createRoot(document.getElementById("root")).render(
       </Routes>
       <Footer />
     </AuthProvider>
-      {/* LOGIN: end of the AuthProvider wrapper. */}
     </BrowserRouter>
   </StrictMode>,
 );
