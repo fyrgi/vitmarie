@@ -2,13 +2,12 @@ import "./productcard.css";
 import { Link } from "react-router";
 import AddToCart from "../cart/AddToCart";
 import { formatPrice } from "../../utils/formatPrice";
+import { getSalePrice } from "../../utils/getSalePrice";
 
 
 export default function ProductCard({ product }) {
   const hasDiscount = product.discountPercentage > 0;
-  const salePrice = hasDiscount
-    ? product.price * (1 - product.discountPercentage / 100)
-    : product.price;
+  const salePrice = getSalePrice(product);
 
   return (
     <article className="product-card">

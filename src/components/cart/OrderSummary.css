@@ -45,3 +45,8 @@
     color: #ffffff;
     font-weight: 700;
 }
+
+.order-summary__note {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}

@@ -4,6 +4,7 @@ import OrderSummary from "../../components/cart/OrderSummary";
 import "./Cart.css";
 import { useCart, useSetCart } from "../../components/cart/CartContext";
 import { product } from "../../data/products";
+import { getSalePrice } from "../../utils/getSalePrice";
 
 export default function Cart() {
   const cart = useCart();
@@ -20,13 +21,16 @@ export default function Cart() {
       key={ci.id}
       thumbnail={ci.thumbnail}
       title={ci.title}
-      price={ci.price * (1 - ci.discountPercentage / 100)}
+      price={getSalePrice(ci)}
       size={ci.size.tagged}
       onClick={() => onRemove(ci.id)}
     />
   )
 
   const isEmpty = cartItems.length === 0;
+  const subtotal = cartItems
+    .map(c => getSalePrice(c))
+    .reduce((sum, current) => sum + current, 0);
 
   return (
     <main className="cart-page">
@@ -48,6 +52,6 @@ export default function Cart() {
           </ul>
         )}
       </div>
-      {!isEmpty && <OrderSummary />}
+      {!isEmpty && <OrderSummary subtotal={subtotal} />}
     </main>)
 }
